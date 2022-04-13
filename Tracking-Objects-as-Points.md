@@ -19,6 +19,8 @@ Using these three images as inputs, the CenterTrack algorithm outputs a set of t
 
 ## Our Setup and Code Replication
 
+### Setting up CenterTrack
+Setting up CenterTrack was a slightly confusing experience. Fortunately, the CenterTrack authors provided a Getting_Started.md which provided the basic building blocks on how to get things running.
 As the CenterTrack github/paper provided clear details into the inner workings of their setup, including the optimization strategy, hyperparameters, and the various loss functions and their combinations, the reproduction of the paper aimed to evaluate key aspects of the paper. The experiments conducted were broken down into several categories listed below:
 
 - Batch Size
@@ -27,6 +29,13 @@ As the CenterTrack github/paper provided clear details into the inner workings o
 - Bounding Box Thresholds
 - Heatmap Thresholds
 - Combined Thresholds
+
+Beyond the experiments which aimed to test some of these properties, we chose to keep a constant set of hyperparameters, listed below:
+- Batch Size: 12
+- Epoch Count: 25
+- Bounding Box Threshold: 0.3 (Default)
+- Heatmap Threshold: -1 (Default)
+- Optimization Function: Adam (LR = 1.25e-4, LR step = 60)
 
 ----
 
