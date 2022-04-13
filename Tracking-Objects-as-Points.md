@@ -81,6 +81,19 @@ To investigate the effect of batch size on the accuracy of CenterTrack, we train
 
 The final results show a very constant trend over time. Unfortunately, with such a low epoch count it is quite hard to tell whether the model improves over time or not.To better visualize this, we plotted a line chart showing the trend of this 4 components over the span of 40 epochs.
 
+| Epoch Count | MOTA | FP | FN | IDSW |
+| ----- | ----- | ----- | ----- | ----- |
+|  5 | 52.8%  | 9.3%  | 35.9%  | 2.1%  |
+|  10| 55.5% | 7.4% | 34.9% | 2.2% |
+|  15| 57.0% | 6.7% | 34.2% | 2.1% |
+|  20| 54.8% | 8.8% | 34.2% | 2.1% |
+|  25| 56.9% | 7.0% | 34.0% | 2.1% |
+|  30| 56.5% | 7.6% | 33.8% | 2.0% |
+|  35| 57.0% | 7.1% | 33.9% | 2.0% |
+|  40| 57.7% | 6.4% | 33.0% | 2.0% |
+----
+
+
 ![](readme/epoch_lines.png)
 |:--:|
 | <b>Figure 3: Line chart showing the evolution of FP, FN, IDSW and MOTA over time. Overall, the lines are following a constant trend, with the FN and FP features presenting some small spikes in the middle and close to the end</b>|
