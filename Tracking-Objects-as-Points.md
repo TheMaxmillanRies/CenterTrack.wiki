@@ -19,8 +19,6 @@ Using these three images as inputs, the CenterTrack algorithm outputs a set of t
 
 ## Our Setup and Code Replication
 
-### Setting up CenterTrack
-Setting up CenterTrack was a slightly confusing experience. Fortunately, the CenterTrack authors provided a Getting_Started.md which provided the basic building blocks on how to get things running.
 As the CenterTrack github/paper provided clear details into the inner workings of their setup, including the optimization strategy, hyperparameters, and the various loss functions and their combinations, the reproduction of the paper aimed to evaluate key aspects of the paper. The experiments conducted were broken down into several categories listed below:
 
 - Batch Size
@@ -29,13 +27,6 @@ As the CenterTrack github/paper provided clear details into the inner workings o
 - Bounding Box Thresholds
 - Heatmap Thresholds
 - Combined Thresholds
-
-Beyond the experiments which aimed to test some of these properties, we chose to keep a constant set of hyperparameters, listed below:
-- Batch Size: 12
-- Epoch Count: 25
-- Bounding Box Threshold: 0.3 (Default)
-- Heatmap Threshold: -1 (Default)
-- Optimization Function: Adam (LR = 1.25e-4, LR step = 60)
 
 ----
 
@@ -117,7 +108,7 @@ The CenterTrack project comes with a series of optional parameters which can be 
 
 Observing the results of the experiment, one can clearly see that increasing the θ threshold results in a general decrease of the MOTA and the FP percentage, and an increase in both the FN and IDSW results. We see generally that higher bounding box threshold causes a decrease in performance. This decrease contradicts what was mentionned on the paper and can be explained with the difference in settings between the experiments on the paper and the settings we set up for ourselves. First, the bath size during these experiments was 8 instead of 32 as the authors did in the paper and low epoch counts. 
 
-Since the previous results are run with a fine tuned data, we opted to run the same experiments on fresh data to see whether the fine tuned data makes a big difference between the two experiments. We present the results in the following table.
+Since the previous results are run with a pretrained data, we opted to run the same experiments on fresh data to see whether the pretrained  data makes a big difference between the two experiments. We present the results in the following table.
 
 | θ | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- |
@@ -128,11 +119,11 @@ Since the previous results are run with a fine tuned data, we opted to run the s
 | 0.4 | 56.3% | 4.9% | 36.6% | 2.2% |
 | 0.5 | 51.6% | 1.3% | 44.1% | 3.0% |
 
-As shown in the table, the accuracy for MOTA is best when θ = 0.4 reaching a maximum of 56.3% while with fine tuned. Moreover, we observe a constant increase for FN and a constant decrease of FP. This slightly worse results than the results in the previous table can be explained with the fact that the second table was generated with fresh data that is fine tuned for this problem.
+As shown in the table, the accuracy for MOTA is best when θ = 0.4 reaching a maximum of 56.3% while with pretrained . Moreover, we observe a constant increase for FN and a constant decrease of FP. This slightly worse results than the results in the previous table can be explained with the fact that the second table was generated with fresh data that is pretrained  for this problem.
 
 ----
 
-### Heatmap Treshold
+### Heatmap Threshold
 In order to improve the tracking capabilities of CenterTrack, Xingyi Zhou introduced the usage of prior detections as an additional input. Using the point-based nature of the tracking to his/her advantage, CenterTrack renders all detections in a class-agnostic single-channel heatmap using a Gaussian render function. To avoid propagation of false positive detections, only the objects with a certain confidence score greater than threshold 𝜏 are rendered. This 𝜏 hyperparameters is specifically set by the user before training.
 
 We chose to investigate the benefit of this parameter vis-a-vis the false positive propagation and general accuracy. In the CenterTrack implementation, this is alterable using the pre-thresh optional argument upon training and testing.
@@ -146,6 +137,10 @@ We chose to investigate the benefit of this parameter vis-a-vis the false positi
 | 0.4 | 63.6% | 4.7% | 29.3% | 2.4% |
 | 0.5 | 65.1% | 5.5% | 27.5% | 1.9% |
 
+Observing the table, we could not find a specific pattern which suggests that the 𝜏 thresholds truly reduces the propagation of false positive detections. The same observation can be seen in the number changes of the MOTA and false negatives. The results of this group of experiments can also be explained by the difference in epoch count and small batch sizes. 
+
+The next set of experiments were run on fresh data that is not pretrained . The results are first presented and then a small analysis of data is done. 
+
 | 𝜏 | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- |
 | 0 | | | | 
@@ -155,9 +150,12 @@ We chose to investigate the benefit of this parameter vis-a-vis the false positi
 | 0.4 | 56.4% | 6.4% | 34.9% | 2.4% |
 | 0.5 | 56.6% | 7.1% | 34.0% | 2.3% |
 
-Observing the table, we could not find a specific pattern which suggests that the 𝜏 thresholds truly reduces the propagation of false positive detections. The same observation can be seen in the number changes of the MOTA and false negatives. The results of this group of experiments can also be explained by the differnece in epoch count and small batch sizes ( 8 vs 32 ). 
+Similar to the results of the Bounding Box Threshold, the general results are slightly worse than the ones we got with the pretrained  data. We, generally, observed a slight increase in accuracy with bigger threshold value. However, the values of FPs and FNs were not following any trend. 
 
-As we couldn't run the expriments with higher epoch count and batch sizes, we can't say for sure that this trend of semi-random values will happen again in another experiment setting. Therefore, we conclude that these experiments are not representative of the performance of CenterTrack and need more investigation to be able to find an optimal value and reach numbers similar to the ones reported on the paper. 
+This slight decrease is primarily due to the fact that the data used in these experiments is not pretrained. Therefore, we conclude that using pretrained data for CenterTrack results in better results. 
+
+
+As we couldn't run the experiments with higher epoch count and batch sizes, we can't say for sure that this trend of semi-random values will happen again in another experiment setting. Therefore, we conclude that these experiments are not representative of the performance of CenterTrack and need more investigation to be able to find an optimal value and reach numbers similar to the ones reported on the paper. 
 
 ----
 
@@ -175,16 +173,20 @@ Due to our limited timeframe, we investigated several combinations of θ and �
 | 0.4 | 0.4 | 62.6% | 3.5% | 31.5% | 2.4% |
 | 0.5 | 0.5 | 58.2% | 1.8% | 36.8% | 3.2% |
 
+Similar to the previous set of experiments, no clear trend can be observed in these test except a decrease in false positive as the values of both θ and 𝜏 get higher. This observation can probably be explained with the . The values seem to be optimal at θ = 0.2 and 𝜏 = 0.2. However, the decision to run the experiments with same values for both parameters was arbitrary. Therefore, we cannot say anything about the results of the experiments where both parameters are different (possible tests to run in the future to verify the claims of the paper). 
+
+In the following table, we run exactly the same experiment with fresh data. 
+
 | θ | 𝜏 | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | 0 | 0 | | | | |
-| 0.1 | 0.1 | | | | |
-| 0.2 | 0.2 | | | | |
+| 0.1 | 0.1 | 54.9% | 11.1% | 32.7% | 1.3% |
+| 0.2 | 0.2 | 57.2% | 7.7% | 33.5%| 1.6% |
 | 0.3 | 0.3 | 63.1% | 5.1% | 29.6% | 2.2% |
 | 0.4 | 0.4 | 63.4% | 3.4% | 30.9% | 2.3% |
 | 0.5 | 0.5 | 58.5% | 1.7% | 36.7% | 3.2% |
 
-Similar to the previous set of experiments, no clear trend can be observed in these test except a decrease in false positive as the values of both θ and 𝜏 get higher. This observation can probably be explained with the . The values seem to be optimal at θ = 0.2 and 𝜏 = 0.2. However, the decision to run the experiments with same values for both parameters was arbitrary. Therefore, we cannot say anything about the results of the experiments where both parameters are different (possible tests to run in the future to verify the claims of the paper). 
+The trends observed in both previous results with fresh data are observed here as well. The accuracy drops overall and the FP percentage goes down as well. This slight drop can be explained by the difference between the pretrain.
 
 ----
 
