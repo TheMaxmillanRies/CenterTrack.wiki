@@ -212,7 +212,10 @@ In the following table, we run exactly the same experiment with fresh data.
 | 0.4 | 0.4 | 63.4% | 3.4% | 30.9% | 2.3% |
 | 0.5 | 0.5 | 58.5% | 1.7% | 36.7% | 3.2% |
 
-The trends observed in both previous results with fresh data are observed here as well. The accuracy drops overall and the FP percentage goes down as well. This slight drop can be explained by the difference between the pretrain.
+Table 2 shows the influence of both the bounding box and heatmap thresholds on the model's accuracy.
+As one can observe, increasing the combined thresholds results in a similar pattern on both the pretrained and freshly trained networks.
+Up until thresholds of 0.4, the network shows a continuous and regular improvement in performance. 
+However, as the threshold is increased further, a negative trend reveals itself. This is likely caused by the network no longer using many heatmaps as inputs, as even somewhat confident ones are discarded.
 
 ----
 
