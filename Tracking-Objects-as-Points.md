@@ -37,6 +37,10 @@ Beyond the experiments which aimed to test some of these properties, we chose to
 - Heatmap Threshold: -1 (Default)
 - Optimization Function: Adam (LR = 1.25e-4, LR step = 60)
 
+For each of our experiments, we trained two networks. 
+Both networks were trained with identical parameters, with the only key distinction being that the first of the two networks was pretrained (referred to as "crowdhuman" in the CenterTrack paper).
+By doing this, we generally aimed to investigate if continuing the training of the crowdhuman would lead to a similar result pattern compared to freshly training the network.
+
 ----
 
 ### Batch Size
