@@ -11,7 +11,8 @@ Tracking objects in a given video or series of images is a common and useful com
 
 Xingyi Zhou's algorithm takes as an input several combinations of images. For the principle and most performing algorithm CenterTrack takes 2 timestamp images belonging to a video and a heatmap with the tracking points of the earlier timestamped image, as shown on the left of Figure 1. The tracked object points are obtained using the CenterNet network prediction.
 
-![[https://github.com/TheMaxmillanRies/CenterTrack/tree/main/readme/fig2.png|alt= Basic Input and Output of the CenterTrack network]]
+
+![Basic Input and Output of the CenterTrack network](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/fig2.png)
 |:--:|
 | <b>Figure 1: Basic Input and Output of the CenterTrack network.</b>|
 
@@ -62,7 +63,7 @@ Taking the lacking batch size as a source of inspiration, we retrained the basic
 | 8 | 63.8% | 7.4% | 27.9% | 1.2% |
 | 12 | 65.8% | 4.1% | 29.2% | 1.0% |
 
-![](readme/batch_lines.png)
+![Line chart showing the evolution of FP, FN, IDSW and MOTA over time](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/batch_lines.png)
 |:--:|
 | <b>Figure 2: Line chart showing the evolution of FP, FN, IDSW and MOTA over time.</b>|
 
@@ -101,13 +102,12 @@ The final results show a very constant trend over time. Unfortunately, with such
 |  30| 56.5% | 7.6% | 33.8% | 2.0% |
 |  35| 57.0% | 7.1% | 33.9% | 2.0% |
 |  40| 57.7% | 6.4% | 33.0% | 2.0% |
-----
 
-
-![](readme/epoch_lines.png)
+![Line chart showing the evolution of FP, FN, IDSW and MOTA over time.](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/epoch_lines.png)
 |:--:|
 | <b>Figure 3: Line chart showing the evolution of FP, FN, IDSW and MOTA over time. Overall, the lines are following a constant trend, with the FN and FP features presenting some small spikes in the middle and close to the end</b>|
 
+----
 ### Optimization Functions
 One of the assumed parameters of the CenterTrack is the usage of the Adam optimization function with a learning rate of 1.25e - 4. This specific choice of optimization function is left unmentioned in the paper, and we thought it interesting to evaluate what we recently learned in the Deep Learning course, and tried training the CenterTrack network on Momentum and RMSProp.
 The expectation with the training is for Adam to perfom the best, with RMSProp coming in second and Momentum in third.
