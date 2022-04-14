@@ -430,10 +430,10 @@ Since the previous results are run with a pretrained data, we opted to run the s
   </tr>
   <tr>
     <td>0.0</td>
-    <td>-%</td>
-    <td>-%</td>
-    <td>-%</td>
-    <td>-%</td>
+    <td>56.0%</td>
+    <td>10.4%</td>
+    <td>31.5%</td>
+    <td>2.1%</td>
   </tr>
   <tr>
     <td>0.1</td>
@@ -555,10 +555,10 @@ The next set of experiments were run on fresh data that is not pretrained . The 
   </tr>
   <tr>
     <td>0.0</td>
-    <td>-%</td>
-    <td>-%</td>
-    <td>-%</td>
-    <td>-%</td>
+    <td>56.0%</td>
+    <td>10.4%</td>
+    <td>31.5%</td>
+    <td>2.1%</td>
   </tr>
   <tr>
     <td>0.1</td>
