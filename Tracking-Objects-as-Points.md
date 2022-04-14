@@ -189,7 +189,7 @@ To investigate the effect of batch size on the accuracy of CenterTrack, we train
     <td>2.1%</td>
   </tr>
 </table>
-<div align="center"> Table 2: Accuracies of FP, FN, IDSW and MOTA over different epoch counts.</div>
+<div align="center"> Table 2: Accuracies of FP, FN, IDSW and MOTA over different epoch counts on the crowdhuman pretrained network.</div>
 <br />
 The final results show a very constant trend over time. Unfortunately, with such a low epoch count it is quite hard to tell whether the model improves over time or not. To better visualize this, we plotted a line chart showing the trend of this 4 components over the span of 40 epochs.
 
@@ -340,7 +340,7 @@ difference is negiligible enough to not be considered significant.
     <td>2.5%</td>
   </tr>
 </table>
-<div align="center"> Table 4: Accuracies of FP, FN, IDSW and MOTA using Momentum, RMSProp and Adam on the crowdhuman pretrained network.</div>
+<div align="center"> Table 4: Accuracies of FP, FN, IDSW and MOTA using Momentum, RMSProp and Adam on the freshly trained network.</div>
 <br />
 
 On the freshly trained network (shown above), the results show a similar view, with the RMSprop network outperforming the Adam trained network. This unfortunately seems to disprove our initial theory of falsely tested results. The Adam network is outperformed by the RMSprop network across every score, leading us to believe that the epoch count (limited to 25 on freshly trained networks for time constraint reasons) might have been the determining factor. It is still however possible that the RMSprop optimization function is simply better suited to train the CenterTrack project.
@@ -404,7 +404,7 @@ The CenterTrack project comes with a series of optional parameters which can be 
     <td>2.3%</td>
   </tr>
 </table>
-<div align="center"> Table 5: Accuracies of FP, FN, IDSW and MOTA with a pre trained data using different values for the Bounding Box Threshold.</div>
+<div align="center"> Table 5: Accuracies of FP, FN, IDSW and MOTA with a pre trained data using different values for the Bounding Box Threshold on the crowdhuman pretrained network.</div>
 <br />
 
 Observing the results of the experiment, one can clearly see that increasing the θ threshold results in a general decrease of the MOTA and the FP percentage, and an increase in both the FN and IDSW results. We see generally that higher bounding box threshold causes a decrease in performance.  
@@ -529,7 +529,7 @@ We chose to investigate the benefit of this parameter vis-a-vis the false positi
     <td>1.9%</td>
   </tr>
 </table>
-<div align="center"> Table 7: Accuracies of FP, FN, IDSW and MOTA with pre-trained data using different values for the Heatmap Threshold.</div>
+<div align="center"> Table 7: Accuracies of FP, FN, IDSW and MOTA with pre-trained data using different values for the Heatmap Threshold on the crowdhuman pretrained network.</div>
 <br />
 
 Observing the table, we could not find a specific pattern which suggests that the 𝜏 thresholds truly reduces the propagation of false positive detections. The same observation can be seen in the number changes of the MOTA and false negatives. The results of this group of experiments can also be explained by the difference in epoch count and small batch sizes. 
@@ -664,7 +664,7 @@ Due to our limited timeframe, we investigated several combinations of θ and �
     <td>3.2%</td>
   </tr>
 </table>
-<div align="center"> Table 9: Accuracies of FP, FN, IDSW and MOTA with pre-trained data using different values for the Heatmap Threshold.</div>
+<div align="center"> Table 9: Accuracies of FP, FN, IDSW and MOTA with pre-trained data using different values for the Heatmap Threshold on the crowdhuman pretrained network.</div>
 <br />
 
 Similar to the previous set of experiments, no clear trend can be observed in these test except a decrease in false positive as the values of both θ and 𝜏 get higher. This observation can probably be explained with the . The values seem to be optimal at θ = 0.2 and 𝜏 = 0.2. However, the decision to run the experiments with same values for both parameters was arbitrary. Therefore, we cannot say anything about the results of the experiments where both parameters are different (possible tests to run in the future to verify the claims of the paper). 
