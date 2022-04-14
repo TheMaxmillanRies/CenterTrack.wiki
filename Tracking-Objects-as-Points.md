@@ -472,7 +472,7 @@ Since the previous results are run with a pretrained data, we opted to run the s
     <td>3.0%</td>
   </tr>
 </table>
-<div align="center"> Table 5: Accuracies of FP, FN, IDSW and MOTA with a fresh data using different values for the Bounding Box Threshold.</div>
+<div align="center"> Table 6: Accuracies of FP, FN, IDSW and MOTA with a fresh data using different values for the Bounding Box Threshold.</div>
 <br />
 
 Although the results are slightly worse than the results achieved using the pretrained data, they follow generally the same trends. As shown in the table, the MOT Accuracy (MOTA) drops by almost 5% and that the FP values are decreasing as the Bounding Box Threshold increases. 
@@ -486,14 +486,60 @@ In order to improve the tracking capabilities of CenterTrack, Xingyi Zhou introd
 
 We chose to investigate the benefit of this parameter vis-a-vis the false positive propagation and general accuracy. In the CenterTrack implementation, this is alterable using the pre-thresh optional argument upon training and testing.
 
-| 𝜏 | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| 0 | 64.7% | 5.9% | 27.6% | 1.9% |
-| 0.1 | 63.4% | 6.1% | 28.5% | 2.0% |
-| 0.2 | 62.9% | 4.2% | 30.6% | 2.4% |
-| 0.3 | 65.5% | 4.4% | 28.2% | 1.8% |
-| 0.4 | 63.6% | 4.7% | 29.3% | 2.4% |
-| 0.5 | 65.1% | 5.5% | 27.5% | 1.9% |
+<br />
+<table align="center">
+  <tr>
+    <th>𝜏</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>0.0</td>
+    <td>64.7%</td>
+    <td>5.9%</td>
+    <td>27.6%</td>
+    <td>1.9%</td>
+  </tr>
+  <tr>
+    <td>0.1</td>
+    <td>63.4%</td>
+    <td>6.1%</td>
+    <td>28.5%</td>
+    <td>2.0%</td>
+  </tr>
+  <tr>
+    <td>0.2</td>
+    <td>62.9%</td>
+    <td>4.2%</td>
+    <td>30.6%</td>
+    <td>2.4%</td>
+  </tr>
+  <tr>
+    <td>0.3</td>
+    <td>65.5%</td>
+    <td>4.4%</td>
+    <td>28.2%</td>
+    <td>1.8%</td>
+  </tr>
+  <tr>
+    <td>0.4</td>
+    <td>63.3%</td>
+    <td>4.7%</td>
+    <td>29.3%</td>
+    <td>2.4%</td>
+  </tr>
+  <tr>
+    <td>0.5</td>
+    <td>65.1%</td>
+    <td>5.5%</td>
+    <td>27.5%</td>
+    <td>1.9%</td>
+  </tr>
+</table>
+<div align="center"> Table 7: Accuracies of FP, FN, IDSW and MOTA with pre-trained data using different values for the Heatmap Threshold.</div>
+<br />
 
 Observing the table, we could not find a specific pattern which suggests that the 𝜏 thresholds truly reduces the propagation of false positive detections. The same observation can be seen in the number changes of the MOTA and false negatives. The results of this group of experiments can also be explained by the difference in epoch count and small batch sizes. 
 
