@@ -311,7 +311,7 @@ difference is negiligible enough to not be considered significant.
 
 | Opt | MOTA | FP | FN | IDSW |
 |----|---- |---- |---- |----|
-| 45.9% | 13.7% | 37.9% | 2.4% | |
+| SGD | 45.9% | 13.7% | 37.9% | 2.4% |
 | RMSprop | 56.6% | 7.0% | 33.9% | 2.5% |
 | Adam | 54.7% | 8.9% | 33.9% | 2.5% |
 
