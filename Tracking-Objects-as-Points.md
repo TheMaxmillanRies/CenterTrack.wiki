@@ -56,6 +56,59 @@ Taking the lacking batch size as a source of inspiration, we retrained the basic
 <br />
 <table align="center">
   <tr>
+
+![Basic Input and Output of the CenterTrack network](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/fig2.png)
+|:--:|
+| <b>Figure 1: Basic Input and Output of the CenterTrack network.</b>|
+
+Using these three images as inputs, the CenterTrack algorithm outputs a set of tracking points for the recent timestamp, a bounding box size map and an offset map.
+
+## Our Setup and Code Replication
+
+The goal of our reproducibility project is to reproduce the results of table 4 in the paper. This table contains the accuracy metrics of an ablation study performed on three different datasets. We limit our project to the MOT17 dataset. In this blog we describe the process of replicating the ablation study experiments as well as the results on some experiments on the effect of different hyperparameters.
+
+The CenterTrack github and the research paper provided clear details into the inner workings of their setup, including the optimization strategy, hyperparameters, and the various loss functions and their combinations. The github provides installation instructions on how to setup the conda environment, clone the repository and download the pretrained models. A seperate page provides instructions on how to obtain the dataset, convert it to the used format and to create the train validation split of the dataset. The github also contains the code that is used to start training or testing of a selection of experiments together with the amount of GPU's used for the experiment, the training time and the test time.
+
+Our project started with the objective of getting the code that was provided in the github running. We were not able to do this on a local system with a Windows or a Mac operating system. Therefore we used the google colab environment to run the project on a ubuntu operating system. With the instructions from the github installation readme and some debugging of problems related to the instalation of packages in the conda environment and a known problem with the logger.py file, we were able to run the code to do tests on the downloaded models. To run also run the code for training a model we had to do some additional debugging and found out that we could not run the code for training as provided on the github, due to a lack of memory we had to restrict our batch size to 8. After overcoming these problems we could start training and found out that the google colab environment was too slow to carry out the training. We had to migrate our project to the google cloud platform to enable the use of GPU's.
+
+The authors of the paper used a server setup with 4 TITAN V GPUs (12 GB Memory) for training and a local machine with TITAN Xp GPU for testing. With this hardware they needed 2 hours of training time and 45ms of testing time. We use the google cloud platform to create an instance of a virtual machine in which we are able to recreate the training environment. For this project we have a limitted budget for computing power and therefore we could not copy the setup that the authors used. To make optimal use of our budget we decided on using a virtual machine with a single NVIDIA TESLAT4 (16 GB Memory). This put some restraints on our ability to reproduce the experiments. The maximal batch size that could fit in our memory was 12 instead of 32 used by the original authors. Also our training time was a lot longer with about 13 minutes per epoch. Training the models for the experiments of table 4 took around 14,5 hours per model. Due to these limitations we decided to research the effect of the batch size on the models accuracy and the effect of the amount of training epochs. Further experiments were carried out with an epoch count of 25. This shortened the training time to 5,5 hours and enabled us to run multiple experiments in a day.
+
+We researched the effect of the hyperparameters listed below. Where the installation instructions and documentation on the experiments conducted for the paper was extensive, the documentation of the code itself with comments was not there at all. The structure of the code was very logical with a script for training and a script for testing that each used classes that were contained in seperate files. The choice for variable names was mostly logical but often abriviated. This made it difficult to figure out what arguments for the training and testing script affected what hyperparameters. We compared the code, github instructions on preconfigured experiments, explanation of experiments and results in the paper, and help strings in the argument parser class: opts.py, to guess which arguments to use for our experiments. This part in extending the reproduced code with new experiments is therefore very prone to errors.
+
+- Batch Size
+- Epoch Count
+- Optimization Functions
+- Bounding Box Thresholds
+- Heatmap Thresholds
+- Combined Thresholds
+
+In the experiments that did not investigate the effect of the hyperparameters listed above, we chose to keep them constant as listed below:
+
+- Batch Size: 12
+- Epoch Count: 25
+- Bounding Box Threshold: 0.3 (Default)
+- Heatmap Threshold: -1 (Default)
+- Optimization Function: Adam (LR = 1.25e-4, LR step = 60)
+
+For each of our experiments, we trained two networks, both networks were trained with identical parameters, with the only key distinction being that the first of the two networks used a downloaded model that was pretrained on the crowdhuman dataset (referred to as "crowdhuman" in the CenterTrack paper).
+By doing this, we generally aimed to investigate if retuning the network trained on the crowdhuman would lead to similar paterns in the results compared to training a new network only on the MOT17 dataset.
+
+----
+
+### Batch Size
+As we started our training experiments, we tried staying as close to the original setup parameters as possible. However, while the paper clearly states that 4 Titan Xp 12GB VRAM Graphics Card was used, a T4 with 16GB of RAM was found to be far lacking. As a consequence, we could use at most a batch of 12, in comparison to the paper's stated batch size of 32. 
+
+Taking the lacking batch size as a source of inspiration, we retrained the basic CenterTrack network on varying batch sizes, resulting in the table below. All parameters were kept constant relative to the basic MOT half train/val split described in the paper, with only the epoch count being decreased though kept constant. 
+<br />
+<table align="center">
+  <tr>
+    <th>Batch Size</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
     <th>Batch Size</th>
     <th>MOTA</th>
     <th>FP</th>
@@ -266,7 +319,7 @@ The expectation with the training is for Adam to perfom the best, with RMSProp c
 <br />
 <table align="center">
   <tr>
-    <th>Epoch Count</th>
+    <th>Optimizer</th>
     <th>MOTA</th>
     <th>FP</th>
     <th>FN</th>
@@ -308,27 +361,119 @@ The paper vaguely describes the θ thresholds as the "bounding box" confidence t
 
 The CenterTrack project comes with a series of optional parameters which can be set and modified manually for any training. After some reading into the various parameters available, we found that the --track_-_tresh parameter translated to the θ threshold.
 
-| θ | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| 0 | 64.7% | 5.9% | 27.6% | 1.9% |
-| 0.1 | 63.3% | 10.1% | 25.2% | 1.4% |
-| 0.2 | 63% | 7.6% | 27.7% | 1.7% |
-| 0.3 | 63.2% | 6.7% | 27.9% | 2.2% |
-| 0.4 | 62.6% | 4.6% | 30.3% | 2.5% |
-| 0.5 | 59.2% | 1.5% | 37.0% | 2.3% |
+<br />
+<table align="center">
+  <tr>
+    <th>θ</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>0.0</td>
+    <td>64.7%</td>
+    <td>5.9%</td>
+    <td>27.6%</td>
+    <td>1.9%</td>
+  </tr>
+  <tr>
+    <td>0.1</td>
+    <td>63.3%</td>
+    <td>10.1%</td>
+    <td>25.2%</td>
+    <td>1.4%</td>
+  </tr>
+  <tr>
+    <td>0.2</td>
+    <td>63.0%</td>
+    <td>7.6%</td>
+    <td>27.7%</td>
+    <td>1.7%</td>
+  </tr>
+  <tr>
+    <td>0.3</td>
+    <td>63.2%</td>
+    <td>6.7%</td>
+    <td>27.9%</td>
+    <td>2.2%</td>
+  </tr>
+  <tr>
+    <td>0.4</td>
+    <td>62.6%</td>
+    <td>4.6%</td>
+    <td>30.3%</td>
+    <td>2.5%</td>
+  </tr>
+  <tr>
+    <td>0.5</td>
+    <td>59.2%</td>
+    <td>1.5%</td>
+    <td>37.0%</td>
+    <td>2.3%</td>
+  </tr>
+</table>
+<div align="center"> Table 5: Accuracies of FP, FN, IDSW and MOTA with a pre trained data using different values for the Bounding Box Threshold.</div>
+<br />
 
 Observing the results of the experiment, one can clearly see that increasing the θ threshold results in a general decrease of the MOTA and the FP percentage, and an increase in both the FN and IDSW results. We see generally that higher bounding box threshold causes a decrease in performance.  
 
 Since the previous results are run with a pretrained data, we opted to run the same experiments on fresh data to see whether the pretrained data makes a significant difference between the two experiments. We present the results in the following table:
 
-| θ | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| 0   | - | - | - | - |
-| 0.1 | 55.1% | 11.6% | 31.9% | 1.5% |
-| 0.2 | 53.8% | 11.8% | 32.6% | 1.8% |
-| 0.3 | 55.1% | 6.8% | 35.7% | 2.5% |
-| 0.4 | 56.3% | 4.9% | 36.6% | 2.2% |
-| 0.5 | 51.6% | 1.3% | 44.1% | 3.0% |
+<br />
+<table align="center">
+  <tr>
+    <th>θ</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>0.0</td>
+    <td>-%</td>
+    <td>-%</td>
+    <td>-%</td>
+    <td>-%</td>
+  </tr>
+  <tr>
+    <td>0.1</td>
+    <td>55.1%</td>
+    <td>11.6%</td>
+    <td>31.9%</td>
+    <td>1.5%</td>
+  </tr>
+  <tr>
+    <td>0.2</td>
+    <td>53.8%</td>
+    <td>11.8%</td>
+    <td>32.6%</td>
+    <td>1.8%</td>
+  </tr>
+  <tr>
+    <td>0.3</td>
+    <td>55.1%</td>
+    <td>6.8%</td>
+    <td>35.7%</td>
+    <td>2.5%</td>
+  </tr>
+  <tr>
+    <td>0.4</td>
+    <td>56.3%</td>
+    <td>4.9%</td>
+    <td>36.6%</td>
+    <td>2.2%</td>
+  </tr>
+  <tr>
+    <td>0.5</td>
+    <td>51.6%</td>
+    <td>1.3%</td>
+    <td>44.1%</td>
+    <td>3.0%</td>
+  </tr>
+</table>
+<div align="center"> Table 5: Accuracies of FP, FN, IDSW and MOTA with a fresh data using different values for the Bounding Box Threshold.</div>
+<br />
 
 Although the results are slightly worse than the results achieved using the pretrained data, they follow generally the same trends. As shown in the table, the MOT Accuracy (MOTA) drops by almost 5% and that the FP values are decreasing as the Bounding Box Threshold increases. 
 
