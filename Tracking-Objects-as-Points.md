@@ -123,6 +123,7 @@ The IDSW percentage (When objects are successfully detected but not tracked) gen
 One of the observed difficulties when reproducing the CenterTrack paper was the time required to train. For a single epoch to train on a batch size of 12, it would take 12min24s on average. As the paper states to train for 70 epochs, the total training time for a single model would be ~14.5 hours.
 
 To investigate the effect of epoch size on the accuracy of CenterTrack, we trained the base model with different epoch counts, whilst maintaining the same parameters and train/val split as described in the paper. The results using a pre-trained model are shown below:
+
 <br />
 <table align="center">
   <tr>
@@ -191,6 +192,7 @@ To investigate the effect of epoch size on the accuracy of CenterTrack, we train
 </table>
 <div align="center"> Table 2: Accuracies of FP, FN, IDSW and MOTA over different epoch counts on the crowdhuman pretrained network.</div>
 <br />
+
 The final results shows a very constant trend over time. We can clearly see that a pre-trained model is not necessarily helping too much with the classification. Most of the metrics stay flat throughout the training.
 
 ![Line chart showing the evolution of FP, FN, IDSW and MOTA over time.](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/epoch_lines.png)
