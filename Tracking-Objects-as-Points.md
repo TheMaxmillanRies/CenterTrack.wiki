@@ -122,7 +122,7 @@ The IDSW percentage (When objects are successfully detected but not tracked) gen
 ### Epoch Count
 One of the observed difficulties when reproducing the CenterTrack paper was the time required to train. For a single epoch to train on a batch size of 12, it would take 12min24s on average. As the paper states to train for 70 epochs, the total training time for a single model would be ~14.5 hours.
 
-To investigate the effect of batch size on the accuracy of CenterTrack, we trained the base model with different epoch counts, whilst maintaining the same parameters and train/val split as described in the paper. The results are shown below:
+To investigate the effect of epoch size on the accuracy of CenterTrack, we trained the base model with different epoch counts, whilst maintaining the same parameters and train/val split as described in the paper. The results using a pre-trained model are shown below:
 <br />
 <table align="center">
   <tr>
@@ -191,7 +191,13 @@ To investigate the effect of batch size on the accuracy of CenterTrack, we train
 </table>
 <div align="center"> Table 2: Accuracies of FP, FN, IDSW and MOTA over different epoch counts on the crowdhuman pretrained network.</div>
 <br />
-The final results show a very constant trend over time. Unfortunately, with such a low epoch count it is quite hard to tell whether the model improves over time or not. To better visualize this, we plotted a line chart showing the trend of this 4 components over the span of 40 epochs.
+The final results shows a very constant trend over time. We can clearly see that a pre-trained model is not necessarily helping too much with the classification. Most of the metrics stay flat throughout the training.
+
+![Line chart showing the evolution of FP, FN, IDSW and MOTA over time.](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/epoch_lines.png)
+|:--:|
+| <b>Figure 3: Line chart showing the evolution of FP, FN, IDSW and MOTA over time using a pre-trained model. Overall, the lines are following a constant trend, with the FN and FP features presenting some small spikes in the middle and close to the end</b>|
+
+The next step was to see if using a fresh model would improve the performance. Therefore, we ran again the same experiment but on a model that doesn't have any prior knowledge. The results can be seen in the following table.
 
 <br />
 <table align="center">
@@ -262,9 +268,11 @@ The final results show a very constant trend over time. Unfortunately, with such
 <div align="center"> Table 3: Accuracies of FP, FN, IDSW and MOTA over different epoch counts.</div>
 <br />
 
-![Line chart showing the evolution of FP, FN, IDSW and MOTA over time.](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/epoch_lines.png)
+Without the pre-trained model, the accuracy went down. However, there is a slight change in the shape of accuracy over time. Looking at Figure 4, one can observe that the lines are now showing better upward (e.g. MOTA) and downward (e.g. FP) trends. This could indicate that, given more time and more epochs, the model could achieve the stated results. However, there is still an enormous amount of uncertainty and we can't draw a clear conclusion from only looking at these two graphs.
+
+![Line chart showing the evolution of FP, FN, IDSW and MOTA over time.](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/epoch_lines2.png)
 |:--:|
-| <b>Figure 3: Line chart showing the evolution of FP, FN, IDSW and MOTA over time. Overall, the lines are following a constant trend, with the FN and FP features presenting some small spikes in the middle and close to the end</b>|
+| <b>Figure 4: Line chart showing the evolution of FP, FN, IDSW and MOTA over time without a pre-trained model. Overall, the lines look very similar, however, we can clearly see a more upward trend for MOTA and a downwards trend for False Positive compared to the previous experiment</b>|
 
 ----
 ### Optimization Functions
