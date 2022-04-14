@@ -138,9 +138,9 @@ The CenterTrack project comes with a series of optional parameters which can be 
 | 0.4 | 62.6% | 4.6% | 30.3% | 2.5% |
 | 0.5 | 59.2% | 1.5% | 37.0% | 2.3% |
 
-Observing the results of the experiment, one can clearly see that increasing the θ threshold results in a general decrease of the MOTA and the FP percentage, and an increase in both the FN and IDSW results. We see generally that higher bounding box threshold causes a decrease in performance. This decrease contradicts what was mentionned on the paper and can be explained with the difference in settings between the experiments on the paper and the settings we set up for ourselves. First, the bath size during these experiments was 8 instead of 32 as the authors did in the paper and low epoch counts. 
+Observing the results of the experiment, one can clearly see that increasing the θ threshold results in a general decrease of the MOTA and the FP percentage, and an increase in both the FN and IDSW results. We see generally that higher bounding box threshold causes a decrease in performance.  
 
-Since the previous results are run with a pretrained data, we opted to run the same experiments on fresh data to see whether the pretrained  data makes a big difference between the two experiments. We present the results in the following table.
+Since the previous results are run with a pretrained data, we opted to run the same experiments on fresh data to see whether the pretrained data makes a significant difference between the two experiments. We present the results in the following table:
 
 | θ | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- |
@@ -151,7 +151,9 @@ Since the previous results are run with a pretrained data, we opted to run the s
 | 0.4 | 56.3% | 4.9% | 36.6% | 2.2% |
 | 0.5 | 51.6% | 1.3% | 44.1% | 3.0% |
 
-As shown in the table, the accuracy for MOTA is best when θ = 0.4 reaching a maximum of 56.3% while with pretrained . Moreover, we observe a constant increase for FN and a constant decrease of FP. This slightly worse results than the results in the previous table can be explained with the fact that the second table was generated with fresh data that is pretrained  for this problem.
+Although the results are slightly worse than the results achieved using the pretrained data, they follow generally the same trends. As shown in the table, the MOT Accuracy (MOTA) drops by almost 5% and that the FP values are decreasing as the Bounding Box Threshold increases. 
+
+This decrease in both sets of results contradicts what was mentioned on the paper and can be explained with the difference in settings between the experiments on the paper and the settings we set up for ourselves. First, the bath size during these experiments was 8 instead of 32 as the authors did in the paper and low epoch counts.
 
 ----
 
