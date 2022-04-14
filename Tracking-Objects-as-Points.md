@@ -197,7 +197,7 @@ As we couldn't run the experiments with higher epoch count and batch sizes, we c
 In the previous sections, we elaborated on our experiments aimed at testing the influence of the bounding box and heatmap thresholds separately. The CenterTrack paper however clearly states that for the MOT17 dataset, a θ = 0.5 and 𝜏 = 0.4 combination is optimal according to their experiments.
 
 Due to our limited timeframe, we investigated several combinations of θ and 𝜏, where both variables were equal, as depicted below:
-
+<center>
 | θ | 𝜏 | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | 0 | 0 | 43.5% | 31.5% | 24.0% | 1.0% |
@@ -206,7 +206,7 @@ Due to our limited timeframe, we investigated several combinations of θ and �
 | 0.3 | 0.3 | 64.0% | 5.1% | 29.0% | 2.0% |
 | 0.4 | 0.4 | 62.6% | 3.5% | 31.5% | 2.4% |
 | 0.5 | 0.5 | 58.2% | 1.8% | 36.8% | 3.2% |
-
+<\center>
 Similar to the previous set of experiments, no clear trend can be observed in these test except a decrease in false positive as the values of both θ and 𝜏 get higher. This observation can probably be explained with the . The values seem to be optimal at θ = 0.2 and 𝜏 = 0.2. However, the decision to run the experiments with same values for both parameters was arbitrary. Therefore, we cannot say anything about the results of the experiments where both parameters are different (possible tests to run in the future to verify the claims of the paper). 
 
 In the following table, we run exactly the same experiment with fresh data. 
