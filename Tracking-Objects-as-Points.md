@@ -1,5 +1,5 @@
 # Tracking Objects as Points
-By: Maxmillan Ries (5504066), Nafie El Coudi El Amrani (4771338), Cristian Mihai Rosiu (), Jasper Konijn (4383788)
+By: Maxmillan Ries (5504066), Nafie El Coudi El Amrani (4771338), Cristian Mihai Rosiu (5632226), Jasper Konijn (4383788)
 Simultaneous object detection and tracking using center points:
 
 ## Introduction
