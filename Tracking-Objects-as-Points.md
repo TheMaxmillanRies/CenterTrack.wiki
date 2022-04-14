@@ -11,7 +11,7 @@ Tracking objects in a given video or series of images is a common and useful com
 
 Xingyi Zhou's algorithm takes as an input several combinations of images. For the principle and most performing algorithm CenterTrack takes 2 timestamp images belonging to a video and a heatmap with the tracking points of the earlier timestamped image, as shown on the left of Figure 1. The tracked object points are obtained using the CenterNet network prediction.
 
-![](https://github.com/TheMaxmillanRies/CenterTrack/tree/main/readme/fig2.png)
+![[https://github.com/TheMaxmillanRies/CenterTrack/tree/main/readme/fig2.png|alt= Basic Input and Output of the CenterTrack network]]
 |:--:|
 | <b>Figure 1: Basic Input and Output of the CenterTrack network.</b>|
 
