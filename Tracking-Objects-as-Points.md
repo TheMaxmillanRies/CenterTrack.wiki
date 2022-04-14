@@ -692,10 +692,10 @@ In the following table, we run exactly the same experiment with fresh data.
   <tr>
     <td>0.0</td>
     <td>0.0</td>
-    <td>-%</td>
-    <td>-%</td>
-    <td>-%</td>
-    <td>-%</td>
+    <td>56.0%</td>
+    <td>10.4%</td>
+    <td>31.5%</td>
+    <td>2.1%</td>
   </tr>
   <tr>
     <td>0.1</td>
