@@ -1,4 +1,3 @@
-
 # Tracking Objects as Points
 By: Maxmillan Ries (5504066), Nafie El Coudi El Amrani (4771338), Cristian Mihai Rosiu (), Jasper Konijn (4383788)
 Simultaneous object detection and tracking using center points:
@@ -55,17 +54,55 @@ As we started our training experiments, we tried staying as close to the origina
 
 Taking the lacking batch size as a source of inspiration, we retrained the basic CenterTrack network on varying batch sizes, resulting in the table below. All parameters were kept constant relative to the basic MOT half train/val split described in the paper, with only the epoch count being decreased though kept constant. 
 
-| Batch Size | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| 1 | 54.1% | 4.1% | 40.6% | 1.2% |
-| 2 | 59% | 6.9% | 33.0% | 1.1% |
-| 4 | 59.7% | 9.4% | 29.9% | 1.0% |
-| 8 | 63.8% | 7.4% | 27.9% | 1.2% |
-| 12 | 65.8% | 4.1% | 29.2% | 1.0% |
+<table align="center">
+  <tr>
+    <th>Batch Size</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>54.4%</td>
+    <td>4.1%</td>
+    <td>40.6%</td>
+    <td>1.2%</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>59.0%</td>
+    <td>6.9%</td>
+    <td>33.0%</td>
+    <td>1.1%</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>59.7%</td>
+    <td>9.4%</td>
+    <td>29.9%</td>
+    <td>1.0%</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>63.8%</td>
+    <td>7.4%</td>
+    <td>27.9%</td>
+    <td>1.2%</td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>65.8%</td>
+    <td>4.1%</td>
+    <td>29.2%</td>
+    <td>1.0%</td>
+  </tr>
+</table>
+<div align="center"> Table 1: Accuracies of FP, FN, IDSW and MOTA over several batch sizes.</div>
 
 ![Line chart showing the evolution of FP, FN, IDSW and MOTA over time](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/batch_lines.png)
 |:--:|
-| <b>Figure 2: Line chart showing the evolution of FP, FN, IDSW and MOTA over time.</b>|
+| <b>Figure 2: Line chart showing the evolution of FP, FN, IDSW and MOTA over time. Overall, the lines are following a constant trend, with the FN and FP features presenting some small spikes in the middle and close to the end</b>|
 
 Looking at the table above, the increase in the batch sizes seems to strongly correlate with an increase in the MOTA (Multiple Object Tracking Accuracy) and a general decreasein the FN count (False Negative). As a larger batch sizes allows a better estimation of the gradient, the general improvement in the accuracy seems fair and accurate to theoretical expectations.
 
@@ -197,7 +234,7 @@ As we couldn't run the experiments with higher epoch count and batch sizes, we c
 In the previous sections, we elaborated on our experiments aimed at testing the influence of the bounding box and heatmap thresholds separately. The CenterTrack paper however clearly states that for the MOT17 dataset, a θ = 0.5 and 𝜏 = 0.4 combination is optimal according to their experiments.
 
 Due to our limited timeframe, we investigated several combinations of θ and 𝜏, where both variables were equal, as depicted below:
-<center>
+
 | θ | 𝜏 | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | 0 | 0 | 43.5% | 31.5% | 24.0% | 1.0% |
@@ -206,7 +243,7 @@ Due to our limited timeframe, we investigated several combinations of θ and �
 | 0.3 | 0.3 | 64.0% | 5.1% | 29.0% | 2.0% |
 | 0.4 | 0.4 | 62.6% | 3.5% | 31.5% | 2.4% |
 | 0.5 | 0.5 | 58.2% | 1.8% | 36.8% | 3.2% |
-<\center>
+
 Similar to the previous set of experiments, no clear trend can be observed in these test except a decrease in false positive as the values of both θ and 𝜏 get higher. This observation can probably be explained with the . The values seem to be optimal at θ = 0.2 and 𝜏 = 0.2. However, the decision to run the experiments with same values for both parameters was arbitrary. Therefore, we cannot say anything about the results of the experiments where both parameters are different (possible tests to run in the future to verify the claims of the paper). 
 
 In the following table, we run exactly the same experiment with fresh data. 
