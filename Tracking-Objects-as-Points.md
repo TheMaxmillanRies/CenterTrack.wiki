@@ -301,7 +301,7 @@ The expectation with the training is for Adam to perfom the best, with RMSProp c
     <td>1.9%</td>
   </tr>
 </table>
-<div align="center"> Table 4: Accuracies of FP, FN, IDSW and MOTA using Momentum, RMSProp and Adam.</div>
+<div align="center"> Table 4: Accuracies of FP, FN, IDSW and MOTA using Momentum, RMSProp and Adam on the crowdhuman pretrained network.</div>
 <br />
 
 The results of our experiment on the pretrained network indicate that the RMSProp optimization function best trained the network. While these results could not be verified with multiple runs (due to time constraints), this observation feels false. Firstly, the Adam optimization function builds on RMSProp, and combines it with Momentum to create a more robust function. 
@@ -309,11 +309,39 @@ The results of our experiment on the pretrained network indicate that the RMSPro
 Additionally, the IDSW column indicates, that the Adam trained network most successfully tracked an object if it was detected (difference of at least 0.4). The FP count is also lower for Adam, leading us to believe that the models trained with RMSProp and Momentum made more incorrect detections, while the model trained by Adam made more conservative detections. This would explain why the RMSProp results appear better than that of Adams, though the 
 difference is negiligible enough to not be considered significant.
 
-| Opt | MOTA | FP | FN | IDSW |
-|----|---- |---- |---- |----|
-| SGD | 45.9% | 13.7% | 37.9% | 2.4% |
-| RMSprop | 56.6% | 7.0% | 33.9% | 2.5% |
-| Adam | 54.7% | 8.9% | 33.9% | 2.5% |
+<br />
+<table align="center">
+  <tr>
+    <th>Optimizer</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>Momentum</td>
+    <td>45.9%</td>
+    <td>13.7%%</td>
+    <td>37.9%%</td>
+    <td>2.4%</td>
+  </tr>
+  <tr>
+    <td>RMSProp</td>
+    <td>56.6%%</td>
+    <td>7.0%</td>
+    <td>33.9%</td>
+    <td>2.5%</td>
+  </tr>
+  <tr>
+    <td>Adam</td>
+    <td>54.7%</td>
+    <td>8.9%</td>
+    <td>33.9%</td>
+    <td>2.5%</td>
+  </tr>
+</table>
+<div align="center"> Table 4: Accuracies of FP, FN, IDSW and MOTA using Momentum, RMSProp and Adam on the crowdhuman pretrained network.</div>
+<br />
 
 On the freshly trained network (shown above), the results show a similar view, with the RMSprop network outperforming the Adam trained network. This unfortunately seems to disprove our initial theory of falsely tested results. The Adam network is outperformed by the RMSprop network across every score, leading us to believe that the epoch count (limited to 25 on freshly trained networks for time constraint reasons) might have been the determining factor. It is still however possible that the RMSprop optimization function is simply better suited to train the CenterTrack project.
 
