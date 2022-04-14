@@ -545,14 +545,60 @@ Observing the table, we could not find a specific pattern which suggests that th
 
 The next set of experiments were run on fresh data that is not pretrained . The results are first presented and then a small analysis of data is done. 
 
-| 𝜏 | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| 0 | | | | 
-| 0.1 | 55.5% | 7.5% | 34.7% | 2.7% |
-| 0.2 | 57.3% | 6.5% | 33.9% | 2.3% |
-| 0.3 | 56.2% | 8.3% | 32.7% | 2.8% |
-| 0.4 | 56.4% | 6.4% | 34.9% | 2.4% |
-| 0.5 | 56.6% | 7.1% | 34.0% | 2.3% |
+<br />
+<table align="center">
+  <tr>
+    <th>𝜏</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>0.0</td>
+    <td>-%</td>
+    <td>-%</td>
+    <td>-%</td>
+    <td>-%</td>
+  </tr>
+  <tr>
+    <td>0.1</td>
+    <td>55.5%</td>
+    <td>7.5%</td>
+    <td>34.7%</td>
+    <td>2.7%</td>
+  </tr>
+  <tr>
+    <td>0.2</td>
+    <td>57.3%</td>
+    <td>6.5%</td>
+    <td>33.9%</td>
+    <td>2.3%</td>
+  </tr>
+  <tr>
+    <td>0.3</td>
+    <td>56.2%</td>
+    <td>8.3%</td>
+    <td>32.7%</td>
+    <td>2.8%</td>
+  </tr>
+  <tr>
+    <td>0.4</td>
+    <td>56.4%</td>
+    <td>6.4%</td>
+    <td>34.9%</td>
+    <td>2.4%</td>
+  </tr>
+  <tr>
+    <td>0.5</td>
+    <td>56.6%</td>
+    <td>7.1%</td>
+    <td>34.0%</td>
+    <td>2.3%</td>
+  </tr>
+</table>
+<div align="center"> Table : Accuracies of FP, FN, IDSW and MOTA with fresh data using different values for the Heatmap Threshold.</div>
+<br />
 
 Similar to the results of the Bounding Box Threshold, the general results are slightly worse than the ones we got with the pretrained  data. We, generally, observed a slight increase in accuracy with bigger threshold value. However, the values of FPs and FNs were not following any trend. 
 
