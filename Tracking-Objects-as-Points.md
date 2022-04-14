@@ -115,16 +115,72 @@ One of the observed difficulties when reproducing the CenterTrack paper was the 
 
 To investigate the effect of batch size on the accuracy of CenterTrack, we trained the base model with different epoch counts, whilst maintaining the same parameters and train/val split as described in the paper. The results are shown below:
 
-| Epoch Count | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-|  5| 62.4% | 4.6% | 30.8% | 2.1% |
-|  10| 63.5% | 3.4% | 30.8% | 2.3% |
-|  15| 64.1% | 2.7% | 31.1% | 2.1% |
-|  20| 64.6% | 4.4% | 28.9% | 2.1% |
-|  25| 64.8% | 3.6% | 29.6% | 1.9% |
-|  30| 64.7% | 5.4% | 28.0% | 2.0% |
-|  35| 63.4% | 4.0% | 30.6% | 2.0% |
-|  40| 63.6% | 4.7% | 29.6% | 2.1% |
+<table align="center">
+  <tr>
+    <th>Epoch Count</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>62.4%</td>
+    <td>4.6%</td>
+    <td>30.8%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>63.5%</td>
+    <td>3.4%</td>
+    <td>30.8%</td>
+    <td>2.3%</td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>64.1%</td>
+    <td>2.7%</td>
+    <td>31.1%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>20</td>
+    <td>64.6%</td>
+    <td>4.4%</td>
+    <td>28.9%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>25</td>
+    <td>64.8%</td>
+    <td>3.6%</td>
+    <td>29.6%</td>
+    <td>1.9%</td>
+  </tr>
+  <tr>
+    <td>30</td>
+    <td>64.7%</td>
+    <td>5.4%</td>
+    <td>28.0%</td>
+    <td>2.0%</td>
+  </tr>
+  <tr>
+    <td>35</td>
+    <td>63.4%</td>
+    <td>4.0%</td>
+    <td>30.6%</td>
+    <td>2.0%</td>
+  </tr>
+  <tr>
+    <td>40</td>
+    <td>63.6%</td>
+    <td>4.7%</td>
+    <td>29.6%</td>
+    <td>2.1%</td>
+  </tr>
+</table>
+<div align="center"> Table 2: Accuracies of FP, FN, IDSW and MOTA over different epoch counts.</div>
 ----
 
 The final results show a very constant trend over time. Unfortunately, with such a low epoch count it is quite hard to tell whether the model improves over time or not.To better visualize this, we plotted a line chart showing the trend of this 4 components over the span of 40 epochs.
