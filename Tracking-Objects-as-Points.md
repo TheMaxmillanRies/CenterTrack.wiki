@@ -752,12 +752,6 @@ However, as the threshold is increased further, a negative trend reveals itself.
 ### Table 4 - MOT17
 As instructed as part of the reproduction of the code, we investigate the results of Table 4 and attempted to reproduce them. While the exact results could not be perfectly reproduce, the method used to obtain each experiment was verified in conjunction with the mathematical notions denoted in the paper.
 
-|  | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| w/o offset | 63.8% | 4.3% | 30.0% | 1.9% |
-| w/o heatmap | 65.3% | 3.8% | 29.0% | 1.8% |
-| Ours | 66.1% | 4.5% | 28.4% | 1.0% |
-
 <br />
 <table align="center">
   <tr>
