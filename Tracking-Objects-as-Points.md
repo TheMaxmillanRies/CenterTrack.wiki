@@ -680,15 +680,6 @@ Similar to the previous set of experiments, no clear trend can be observed in th
 
 In the following table, we run exactly the same experiment with fresh data. 
 
-| θ | 𝜏 | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- | ----- |
-| 0 | 0 | | | | |
-| 0.1 | 0.1 | 54.9% | 11.1% | 32.7% | 1.3% |
-| 0.2 | 0.2 | 57.2% | 7.7% | 33.5%| 1.6% |
-| 0.3 | 0.3 | 63.1% | 5.1% | 29.6% | 2.2% |
-| 0.4 | 0.4 | 63.4% | 3.4% | 30.9% | 2.3% |
-| 0.5 | 0.5 | 58.5% | 1.7% | 36.7% | 3.2% |
-
 <br />
 <table align="center">
   <tr>
@@ -763,10 +754,43 @@ As instructed as part of the reproduction of the code, we investigate the result
 
 |  | MOTA | FP | FN | IDSW |
 | ----- | ----- | ----- | ----- | ----- |
-|  | % | % | % | % |
 | w/o offset | 63.8% | 4.3% | 30.0% | 1.9% |
 | w/o heatmap | 65.3% | 3.8% | 29.0% | 1.8% |
 | Ours | 66.1% | 4.5% | 28.4% | 1.0% |
+
+<br />
+<table align="center">
+  <tr>
+    <th></th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td> w/o offset</td>
+    <td>63.8%</td>
+    <td>4.3%</td>
+    <td>30.0%</td>
+    <td>1.9%</td>
+  </tr>
+  <tr>
+    <td>w/o heatmap</td>
+    <td>65.3%</td>
+    <td>3.8%</td>
+    <td>29.0%</td>
+    <td>1.8%</td>
+  </tr>
+  <tr>
+    <td>Ours</td>
+    <td>66.1%</td>
+    <td>4.5%</td>
+    <td>28.4%</td>
+    <td>1.0%</td>
+  </tr>
+</table>
+<div align="center"> Table 11: Reproduction of Table 4 in the original paper.</div>
+<br />
 
 The principle difference with the results of Table 4 from the paper is that removing the offset is seen to be far more detrimental. While the FP count is similar, the FN and IDSW counts are higher than the paper's counterpart and the MOTA is substantially lower. To be perfectly honest, we are not sure why this is specifically the case. The paper does not properly describe how the experiments were specifically conducted for Table 4, beyond providing a general description of what each experiment aimed to investigate.
 
