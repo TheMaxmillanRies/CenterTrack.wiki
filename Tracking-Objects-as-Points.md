@@ -46,6 +46,7 @@ In the experiments that did not investigate the effect of the hyperparameters li
 
 For each of our experiments, we trained two networks, both networks were trained with identical parameters, with the only key distinction being that the first of the two networks used a downloaded model that was pretrained on the crowdhuman dataset (referred to as "crowdhuman" in the CenterTrack paper).
 By doing this, we generally aimed to investigate if retuning the network trained on the crowdhuman would lead to similar paterns in the results compared to training a new network only on the MOT17 dataset.
+As our code was run on the google cloud/collab platform, the following link shows the majority of steps required for setting up the collab aspect: https://colab.research.google.com/drive/1p3QKDwT239xolY7_MsaGszlpZmPUncb0?usp=sharing
 
 ----
 
@@ -798,3 +799,4 @@ Unfortunately, we did not have the time to investigate the possibility, as fine-
 The CenterTrack paper presents itself as a fresh attempt at object detection and tracking based on a point-based system. While some of our results contradict the statements presented in the paper, notably with regards to the thresholds, the majority of our results follow the same interesting trends. For now, as we have not had the chance to evaluate the paper's results on a different dataset, we can only remain skeptical about the performance of the paper outside of it's testing domain. The author does however describe the project to work on video data, and the KTTI dataset, providing some confidence in its applicability. 
 
 The only personal fault with the paper's results is the final optimal 66.1% accuracy, which generally makes this project harder to use in an interesting context, as its results feel unreliable (slightly better than a coin flip). We feel that the error propagation caused by the hierarchical structure (Detection -> Tracking) causes the mixed results, as the IDSW results consistently indicate that the Tracking is accurate, but the CenterNet detection is not. An investigation of another point-based detection network within the CenterTrack context could be very interesting.
+
