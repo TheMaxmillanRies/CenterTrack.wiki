@@ -53,7 +53,7 @@ By doing this, we generally aimed to investigate if retuning the network trained
 As we started our training experiments, we tried staying as close to the original setup parameters as possible. However, while the paper clearly states that 4 Titan Xp 12GB VRAM Graphics Card was used, a T4 with 16GB of RAM was found to be far lacking. As a consequence, we could use at most a batch of 12, in comparison to the paper's stated batch size of 32. 
 
 Taking the lacking batch size as a source of inspiration, we retrained the basic CenterTrack network on varying batch sizes, resulting in the table below. All parameters were kept constant relative to the basic MOT half train/val split described in the paper, with only the epoch count being decreased though kept constant. 
-
+<br />
 <table align="center">
   <tr>
     <th>Batch Size</th>
@@ -99,6 +99,8 @@ Taking the lacking batch size as a source of inspiration, we retrained the basic
   </tr>
 </table>
 <div align="center"> Table 1: Accuracies of FP, FN, IDSW and MOTA over several batch sizes.</div>
+<br />
+
 
 ![Line chart showing the evolution of FP, FN, IDSW and MOTA over time](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/batch_lines.png)
 |:--:|
@@ -114,7 +116,7 @@ The IDSW percentage (When objects are successfully detected but not tracked) gen
 One of the observed difficulties when reproducing the CenterTrack paper was the time required to train. For a single epoch to train on a batch size of 12, it would take 12min24s on average. As the paper states to train for 70 epochs, the total training time for a single model would be ~14.5 hours.
 
 To investigate the effect of batch size on the accuracy of CenterTrack, we trained the base model with different epoch counts, whilst maintaining the same parameters and train/val split as described in the paper. The results are shown below:
-
+<br />
 <table align="center">
   <tr>
     <th>Epoch Count</th>
@@ -181,20 +183,77 @@ To investigate the effect of batch size on the accuracy of CenterTrack, we train
   </tr>
 </table>
 <div align="center"> Table 2: Accuracies of FP, FN, IDSW and MOTA over different epoch counts.</div>
-----
+<br />
+The final results show a very constant trend over time. Unfortunately, with such a low epoch count it is quite hard to tell whether the model improves over time or not. To better visualize this, we plotted a line chart showing the trend of this 4 components over the span of 40 epochs.
 
-The final results show a very constant trend over time. Unfortunately, with such a low epoch count it is quite hard to tell whether the model improves over time or not.To better visualize this, we plotted a line chart showing the trend of this 4 components over the span of 40 epochs.
-
-| Epoch Count | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-|  5 | 52.8%  | 9.3%  | 35.9%  | 2.1%  |
-|  10| 55.5% | 7.4% | 34.9% | 2.2% |
-|  15| 57.0% | 6.7% | 34.2% | 2.1% |
-|  20| 54.8% | 8.8% | 34.2% | 2.1% |
-|  25| 56.9% | 7.0% | 34.0% | 2.1% |
-|  30| 56.5% | 7.6% | 33.8% | 2.0% |
-|  35| 57.0% | 7.1% | 33.9% | 2.0% |
-|  40| 57.7% | 6.4% | 33.0% | 2.0% |
+<br />
+<table align="center">
+  <tr>
+    <th>Epoch Count</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>52.8%</td>
+    <td>9.3%</td>
+    <td>35.9%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>55.5%</td>
+    <td>7.4%</td>
+    <td>34.9%</td>
+    <td>2.2%</td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>57.0%</td>
+    <td>6.7%</td>
+    <td>34.2%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>20</td>
+    <td>54.8%</td>
+    <td>8.8%</td>
+    <td>34.2%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>25</td>
+    <td>56.9%</td>
+    <td>7.0%</td>
+    <td>34.0%</td>
+    <td>2.1%</td>
+  </tr>
+  <tr>
+    <td>30</td>
+    <td>56.5%</td>
+    <td>7.6%</td>
+    <td>33.8%</td>
+    <td>2.0%</td>
+  </tr>
+  <tr>
+    <td>35</td>
+    <td>57.0%</td>
+    <td>7.1%</td>
+    <td>33.9%</td>
+    <td>2.0%</td>
+  </tr>
+  <tr>
+    <td>40</td>
+    <td>57.7%</td>
+    <td>6.4%</td>
+    <td>33.0%</td>
+    <td>2.0%</td>
+  </tr>
+</table>
+<div align="center"> Table 3: Accuracies of FP, FN, IDSW and MOTA over different epoch counts.</div>
+<br />
 
 ![Line chart showing the evolution of FP, FN, IDSW and MOTA over time.](https://github.com/TheMaxmillanRies/CenterTrack/blob/main/readme/epoch_lines.png)
 |:--:|
@@ -204,12 +263,39 @@ The final results show a very constant trend over time. Unfortunately, with such
 ### Optimization Functions
 One of the assumed parameters of the CenterTrack is the usage of the Adam optimization function with a learning rate of 1.25e - 4. This specific choice of optimization function is left unmentioned in the paper, and we thought it interesting to evaluate what we recently learned in the Deep Learning course, and tried training the CenterTrack network on Momentum and RMSProp.
 The expectation with the training is for Adam to perfom the best, with RMSProp coming in second and Momentum in third.
-
-| Epoch Count | MOTA | FP | FN | IDSW |
-| ----- | ----- | ----- | ----- | ----- |
-| Momentum | 61.1% | 8.7% | 27.7% | 2.5% |
-| RMSProp | 64.3% | 6.0% | 27.1% | 2.3% |
-| Adam | 64.1% | 4.5% | 29.4% | 1.9% |
+<br />
+<table align="center">
+  <tr>
+    <th>Epoch Count</th>
+    <th>MOTA</th>
+    <th>FP</th>
+    <th>FN</th>
+    <th>IDSW</th>
+  </tr>
+  <tr>
+    <td>Momentum</td>
+    <td>61.1%</td>
+    <td>8.7%</td>
+    <td>27.7%</td>
+    <td>2.5%</td>
+  </tr>
+  <tr>
+    <td>RMSProp</td>
+    <td>64.3%</td>
+    <td>6.0%</td>
+    <td>27.1%</td>
+    <td>2.3%</td>
+  </tr>
+  <tr>
+    <td>Adam</td>
+    <td>64.1%</td>
+    <td>4.5%</td>
+    <td>29.4%</td>
+    <td>1.9%</td>
+  </tr>
+</table>
+<div align="center"> Table 4: Accuracies of FP, FN, IDSW and MOTA using Momentum, RMSProp and Adam.</div>
+<br />
 
 The results of our experiment indicate that the RMSProp optimization function best trained the network. While these results could not be verified with multiple runs (due to time constraints), this observation feels false. Firstly, the Adam optimization function builds on RMSProp, and combines it with Momentum to create a more robust function. 
 
